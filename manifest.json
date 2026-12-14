@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "ঘরে বসে গ্রামের বাজার - খাঁটি গ্রামের মাল",
+  "short_name": "গ্রামের বাজার",
+  "description": "গ্রাম থেকে খাঁটি মধু, দেশি ঘি, সরিষার তেল - সরাসরি তোমার ঘরে। কথা বলো, অর্ডার করো।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a7a42",
+  "theme_color": "#0a7a42",
+  "categories": ["shopping", "food", "social"],
+  "icons": [
+    { "src": "https://cdn-icons-png.flaticon.com/512/263/263115.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://cdn-icons-png.flaticon.com/512/263/263115.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://cdn-icons-png.flaticon.com/512/263/263115.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "দোকান", "url": "/" },
+    { "name": "কথা বলো", "url": "/" }
+  ]
+}
