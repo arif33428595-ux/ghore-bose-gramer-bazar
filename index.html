@@ -1,43 +1,25 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কল বাজার</title><meta name="theme-color" content="#075E54">
-<style>*{box-sizing:border-box}body{margin:0;background:#fff;font-family:sans-serif;text-align:center}.top{background:#075E54;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}.two{display:flex;gap:12px;padding:14px}.two button{flex:1;padding:26px;border:0;border-radius:20px;font-weight:900;font-size:21px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}.box{background:#f7f7f7;margin:12px;padding:20px;border-radius:20px;border:2px solid #0a7a42}.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;margin-top:10px}.field{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;margin-top:10px}</style></head><body>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ঘরে বসে গ্রামের বাজার</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#075E54">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f5f5;font-family:sans-serif;text-align:center}.top2{display:flex;gap:12px;padding:12px}.top2 button{flex:1;height:90px;border:0;border-radius:18px;font-weight:900;font-size:24px;color:#fff}.cat{display:flex;gap:8px;padding:10px}.cat div{flex:1;background:#fff;padding:10px;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{background:#fff;border-radius:14px;padding:10px}.card img{width:100%;height:110px;object-fit:cover;border-radius:10px}.field{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;margin-top:8px}.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;margin-top:8px;color:#fff}</style></head><body>
 
-<!-- ১. উপরে কলের লোগো - Play Store এও এইটাই -->
-<div class="top"><div style="display:flex;gap:10px;align-items:center;text-align:left"><div style="width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px">📞</div><div><b style="font-size:19px">কল বাজার</b><br><small>🟢 অনলাইন - Call App</small></div></div><div style="font-size:28px">🛍️</div></div>
+<!-- ১. উপরে লাল জায়গা - মোবাইল + বাজার - ইনস্টল - কোনাতে ছোট মোবাইল -->
+<div style="background:#E62E1B;color:#fff;padding:12px;border-radius:0 0 18px 18px;position:relative">
+<div style="position:absolute;top:8px;right:10px;font-size:22px">📱</div>
+<b style="font-size:26px;display:block;text-align:left">Welcome to<br>ঘরে বসে গ্রামের বাজার</b>
+<small style="display:block;text-align:left;margin-top:4px">তোমার প্রথম অর্ডার মাত্র ৯৯ টাকা থেকে শুরু,<br>ফ্রি ডেলিভারি সহ!</small>
+<div style="background:#FFD6D0;color:#E62E1B;padding:6px 10px;border-radius:8px;display:inline-block;transform:rotate(8deg);position:absolute;right:12px;top:70px;font-weight:900;font-size:12px;text-align:center">Up to<br>70% off<br><small>Welcome deal</small></div>
+<button onclick="document.getElementById('loginBox').scrollIntoView()" style="background:#000;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:900;display:block;margin-top:12px">Sign in / Register</button>
+<div style="background:#fff;color:#000;margin-top:14px;padding:10px;border-radius:10px;display:flex;gap:8px">
+<button onclick="showCall()" style="flex:1;background:#075E54;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;font-size:16px">📱 মোবাইল</button>
+<button onclick="document.getElementById('bazarAll').scrollIntoView()" style="flex:1;background:#FF9800;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;font-size:16px">🛍️ বাজার</button>
+</div>
+<button onclick="installApp()" style="background:#fff;color:#E62E1B;border:0;padding:7px;border-radius:20px;font-weight:900;font-size:11px;margin-top:10px;width:100%">📱 অ্যাপস ইনস্টল - লম্বা করে চাপ দাও</button>
+</div>
 
-<!-- ২. মেয়েটার ট্যাবলেটের ছবি - তুমি নাম বসাইবা -->
-<div style="margin:8px 14px;border-radius:16px;overflow:hidden"><img src="girl-tablet.jpg" style="width:100%;display:block;border-radius:16px"></div>
+<!-- ২. মানুষের ছবি - ব্যানার -->
+<div style="margin:10px;border-radius:14px;overflow:hidden;position:relative"><img src="banner-people.jpg" style="width:100%;height:170px;object-fit:cover;display:block"><div style="position:absolute;left:12px;top:20px;text-align:left;color:#fff"><b style="font-size:20px">ঘরে বসে<br>গ্রামের বাজার</b><br><small>এখন ৪০% ছাড়!</small><br><button onclick="document.getElementById('bazarAll').scrollIntoView()" style="background:#fff;border:0;padding:7px 14px;border-radius:8px;font-weight:900;margin-top:8px">Shop Now</button></div></div>
 
-<!-- ৩. ছবির অ্যাড -->
-<div style="background:#fff;margin:8px 14px;padding:6px;border-radius:12px;border:1px solid #eee"><small style="color:#999">✨ অ্যাড ✨</small><br><img src="ad1.jpg" style="width:100%;border-radius:10px" onclick="openAd(1)"></div>
+<!-- ৩. উপরে ২ ইঞ্চি ২টা অপশন - কল আর বাজার -->
+<div class="top2"><button style="background:#25D366" onclick="showCall()">📞<br>কল</button><button style="background:#FF9800" onclick="document.getElementById('bazarAll').scrollIntoView()">🛍️<br>বাজার</button></div>
 
-<!-- ৪. ৩ সেকেন্ডের ভিডিও অ্যাড - হালকা -->
-<div style="background:#000;margin:8px 14px;border-radius:12px;overflow:hidden;position:relative"><video id="adVideo" src="ad-video.mp4" muted autoplay loop playsinline style="width:100%;height:130px;object-fit:cover"></video><div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;border-radius:20px;font-size:12px">অ্যাড • <span id="adTimer">3</span> সেকেন্ড</div><div style="position:absolute;bottom:6px;left:6px;color:#fff;font-weight:900">🔥 অফার! এখনই কল করো!</div></div>
-
-<!-- ৫. উপরে ২টা অপশন - এক পাশে দোকান/বাজার - এক পাশে লগইন/কথা বলো -->
-<div class="two"><button style="background:linear-gradient(135deg,#FF9800,#F57C00)" onclick="openShop()">🛍️<br>দোকান / বাজার<br><small style="font-weight:400">বাজার করতে চাইলে</small></button><button style="background:linear-gradient(135deg,#25D366,#0a7a42)" onclick="openTalk()">📞<br>কথা বলো / লগইন<br><small style="font-weight:400">কথা কইতে চাইলে</small></button></div>
-<p style="font-weight:900;color:#0a7a42;margin:0">👆 এক পাশে দোকান - এক পাশে কথা বলো - সিধা-সাদা - কোনো ভেজাল নাই!</p>
-
-<!-- ৬. মাঝখানে বড় কল বাটন - WhatsApp এর মত + বাজার ব্যাগ -->
-<div class="box"><b style="font-size:20px">📞 কল বাজার - অনলাইন!</b><br><br><button onclick="callNow()" style="width:140px;height:140px;border-radius:50%;border:5px solid #fff;background:#25D366;color:#fff;font-size:60px;box-shadow:0 10px 25px rgba(0,0,0,.3)">📞</button><br><br><b style="color:#0a7a42">২৪/৭ গ্রাহক সহায়তা - এখনই কল করে অর্ডার করুন</b><br><small>কল করলেই বাজার ঘরে আসবে - নির্ভেজাল!</small><br><br><div style="font-size:70px">🛍️</div><b>বাজার ব্যাগ</b><br><small>ভিতরে প্যাকেট আছে - দেখা যায় - কিন্তু বোঝা যায় না - নির্ভেজাল প্যাকেট!</small></div>
-
-<!-- ৭. দোকান / বাজার - ভিতরে -->
-<div id="shopView" style="display:none"><div class="box"><b style="font-size:20px">🛍️ দোকান - আমার দোকান!</b><br><br><div style="font-size:70px">🛍️</div><button class="btn" style="background:#FF9800;color:#fff" onclick="alert('🛍️ দোকান খুলছে!')">🛍️ দোকানে ঢুকো</button></div><button class="btn" style="background:#fff;border:2px solid #0a7a42;margin:12px;width:calc(100% - 24px)" onclick="backHome()">⬅️ পিছে যাও</button></div>
-
-<!-- ৮. কথা বলো / লগইন - ভিতরে - OTP -->
-<div id="talkView" style="display:none"><div class="box"><b style="font-size:20px">📞 কথা বলো - লগইন</b><br><br><button onclick="callNow()" style="width:120px;height:120px;border-radius:50%;border:5px solid #fff;background:#25D366;color:#fff;font-size:55px">📞</button><br><br><div style="display:flex;gap:6px"><select class="field" style="width:110px;margin:0"><option>🇧🇩 +880</option><option>🇶🇦 +974</option><option>🇸🇦 +966</option><option>🇦🇪 +971</option></select><input id="ph" class="field" placeholder="মোবাইল" style="margin:0"></div><button class="btn" style="background:#0a7a42;color:#fff" onclick="sendOTP()">📩 OTP পাঠাও</button><input id="otp" class="field" placeholder="OTP - 123456"><button class="btn" style="background:#ff9800;color:#fff" onclick="verifyOTP()">✅ লগইন করো - কথা বলা শুরু করো</button><p id="loginMsg"></p></div><button class="btn" style="background:#fff;border:2px solid #0a7a42;margin:12px;width:calc(100% - 24px)" onclick="backHome()">⬅️ পিছে যাও</button></div>
-
-<!-- ৯. নিচে অনেকগুলা অ্যাড - ১০০০-২০০০টা বসাইতে পারবা -->
-<div id="allAds" style="display:flex;gap:8px;overflow-x:auto;padding:8px 14px"><img src="ad2.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(2)"><img src="ad3.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(3)"><img src="ad4.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(4)"><img src="ad5.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(5)"></div>
-
-<script>
-function openShop(){document.getElementById('shopView').style.display='block';document.getElementById('talkView').style.display='none';}
-function openTalk(){document.getElementById('talkView').style.display='block';document.getElementById('shopView').style.display='none';}
-function backHome(){document.getElementById('shopView').style.display='none';document.getElementById('talkView').style.display='none';}
-function callNow(){alert('📞 কল যাইতেছে... হ্যালো!');}
-function sendOTP(){alert('✅ OTP গেছে - 123456');document.getElementById('loginMsg').innerText='✅ OTP গেছে - 123456';}
-function verifyOTP(){let o=document.getElementById('otp').value;if(o=='123456'){alert('✅ লগইন হইছে!');}else{alert('❌ ভুল OTP');}}
-function openAd(n){alert('🔥 অ্যাড '+n+' - কল যাইতেছে!');}
-let t=3;setInterval(()=>{if(t>0){t--;document.getElementById('adTimer').innerText=t;}},1000);
-function addNewAd(img,link){let d=document.createElement('img');d.src=img;d.style.cssText='width:140px;height:100px;border-radius:12px';d.onclick=()=>window.open(link);document.getElementById('allAds').appendChild(d);}
-</script></body></html>
+<!-- ৪. নিচে মাঝখানে বড় কল -->
