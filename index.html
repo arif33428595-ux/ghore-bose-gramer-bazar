@@ -1,91 +1,43 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ঘরে বসে গ্রামের বাজার - ফাইনাল</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a7a42">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fff5f0;font-family:sans-serif;padding-bottom:80px}
-button,input{font:inherit}button{cursor:pointer;border:0}
-.top{background:linear-gradient(90deg,#0a7a42,#00c853);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-.logo{display:flex;align-items:center;gap:8px}
-.logoIcon{width:42px;height:42px;background:#ffeb3b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.top button{background:#ffeb3b;border:0;padding:8px 14px;border-radius:20px;font-weight:900}
-.hero{background:linear-gradient(135deg,#ff5722,#ff9800,#ffeb3b);color:#fff;padding:16px 12px;text-align:center;border-radius:0 0 25px 25px}
-.heroLogo{width:70px;height:70px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 8px;border:3px solid #ffeb3b;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}.card img{width:100%;height:140px;object-fit:cover}.card div{padding:10px}
-.price{font-weight:900;color:#d32f2f}.primary{background:#0a7a42;color:#fff;border-radius:10px;padding:10px;font-weight:800}.full{width:100%}
-.field{width:100%;border:1px solid #ddd;border-radius:10px;padding:11px}
-#banner{background:#fff;margin:12px;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-#banner img{width:100%;height:140px;object-fit:cover}
-#bannerText{background:rgba(0,0,0,.7);color:#fff;padding:6px;font-weight:900;font-size:14px}
-#smallAd{display:none;background:#fff8e1;border:1px solid #ff9800;margin:12px;padding:6px;border-radius:10px;text-align:center;font-size:12px;font-weight:800}
-.callbox{background:linear-gradient(135deg,#111,#333);color:#fff;margin:12px;padding:14px;border-radius:18px;text-align:center}
-.chatbox{background:#ece5dd;margin:12px;padding:12px;border-radius:18px}
-.admin{background:#fff8e1;margin:12px;padding:12px;border-radius:18px;border:2px dashed #ff9800}
-.bottom{display:flex;justify-content:space-around;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:9px}.bottom button{background:transparent;font-size:12px}
-.person{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;margin:6px 0;border-radius:12px}.person img{width:45px;height:45px;border-radius:50%}
-</style></head><body>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কল বাজার</title><meta name="theme-color" content="#075E54">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;font-family:sans-serif;text-align:center}.top{background:#075E54;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}.two{display:flex;gap:12px;padding:14px}.two button{flex:1;padding:26px;border:0;border-radius:20px;font-weight:900;font-size:21px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}.box{background:#f7f7f7;margin:12px;padding:20px;border-radius:20px;border:2px solid #0a7a42}.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;margin-top:10px}.field{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;margin-top:10px}</style></head><body>
 
-<div id="splashAd" style="position:fixed;inset:0;background:#126b46;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:20px;text-align:center"><div style="width:80px;height:80px;background:#ffeb3b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px">🍯</div><p>ঘরে বসে গ্রামের বাজার</p><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800" style="width:100%;max-width:400px;height:140px;object-fit:cover;border-radius:14px"><h2>🔥 আজকে ৪০% ছাড় - দেশি ঘি</h2><p>👥 ১ কোটি+ মানুষ</p><button onclick="closeSplashAd()" style="background:#f5a623;padding:12px 22px;border-radius:25px;font-weight:700">🛒 এখনই কিনো</button><p>এড বন্ধ হইতেছে: <b id="splashTimer">৫</b> সেকেন্ড</p><button onclick="closeSplashAd()" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;border-radius:20px">❌ বন্ধ করো</button></div>
+<!-- ১. উপরে কলের লোগো - Play Store এও এইটাই -->
+<div class="top"><div style="display:flex;gap:10px;align-items:center;text-align:left"><div style="width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px">📞</div><div><b style="font-size:19px">কল বাজার</b><br><small>🟢 অনলাইন - Call App</small></div></div><div style="font-size:28px">🛍️</div></div>
 
-<div class="top"><div class="logo"><div class="logoIcon">🍯</div><div><b>ঘরে বসে গ্রামের বাজার</b><br><small style="font-size:11px">খাঁটি • গ্রাম থেকে • তোমার ঘরে</small></div></div><button onclick="installApp()">📲 অ্যাপ নাও</button></div>
+<!-- ২. মেয়েটার ট্যাবলেটের ছবি - তুমি নাম বসাইবা -->
+<div style="margin:8px 14px;border-radius:16px;overflow:hidden"><img src="girl-tablet.jpg" style="width:100%;display:block;border-radius:16px"></div>
 
-<div class="hero"><div class="heroLogo">🍯</div><h1 style="margin:0;font-size:22px">🔥 আজকে ৪০% ছাড়!</h1><p>খাঁটি মধু - দেশি ঘি - গ্রাম থেকে তোমার ঘরে!</p><p>⭐⭐⭐⭐⭐ 5.0 | ১ কোটি+ মানুষ | 🟢 ১,২৫,০০০ জন লাইভ</p><p>📱 01330545363 | 📧 arif33428595@gmail.com</p><button onclick="shareApp()" style="background:#fff;color:#e65100;border:0;padding:10px 20px;border-radius:20px;font-weight:900">↗️ মার্কেটিং - বন্ধুরে পাঠাও!</button></div>
+<!-- ৩. ছবির অ্যাড -->
+<div style="background:#fff;margin:8px 14px;padding:6px;border-radius:12px;border:1px solid #eee"><small style="color:#999">✨ অ্যাড ✨</small><br><img src="ad1.jpg" style="width:100%;border-radius:10px" onclick="openAd(1)"></div>
 
-<div id="banner"><img id="banImg" src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800"><div id="bannerText">🍯 খাঁটি মধু আসছে - রেট ৳৫৫০ | 1 / 30</div></div>
-<div style="text-align:center"><button onclick="prevBan()" style="padding:8px 18px;border-radius:20px;border:0;background:#fff;font-weight:900">⬅️ আগে</button> <button onclick="nextBan()" style="padding:8px 18px;border-radius:20px;border:0;background:#0a7a42;color:#fff;font-weight:900">পরে ➡️</button></div>
+<!-- ৪. ৩ সেকেন্ডের ভিডিও অ্যাড - হালকা -->
+<div style="background:#000;margin:8px 14px;border-radius:12px;overflow:hidden;position:relative"><video id="adVideo" src="ad-video.mp4" muted autoplay loop playsinline style="width:100%;height:130px;object-fit:cover"></video><div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;border-radius:20px;font-size:12px">অ্যাড • <span id="adTimer">3</span> সেকেন্ড</div><div style="position:absolute;bottom:6px;left:6px;color:#fff;font-weight:900">🔥 অফার! এখনই কল করো!</div></div>
 
-<div id="smallAd">✨ মধু ৳৫৫০ - অফার চলতেছে!</div>
+<!-- ৫. উপরে ২টা অপশন - এক পাশে দোকান/বাজার - এক পাশে লগইন/কথা বলো -->
+<div class="two"><button style="background:linear-gradient(135deg,#FF9800,#F57C00)" onclick="openShop()">🛍️<br>দোকান / বাজার<br><small style="font-weight:400">বাজার করতে চাইলে</small></button><button style="background:linear-gradient(135deg,#25D366,#0a7a42)" onclick="openTalk()">📞<br>কথা বলো / লগইন<br><small style="font-weight:400">কথা কইতে চাইলে</small></button></div>
+<p style="font-weight:900;color:#0a7a42;margin:0">👆 এক পাশে দোকান - এক পাশে কথা বলো - সিধা-সাদা - কোনো ভেজাল নাই!</p>
 
-<div class="grid" id="products"></div>
+<!-- ৬. মাঝখানে বড় কল বাটন - WhatsApp এর মত + বাজার ব্যাগ -->
+<div class="box"><b style="font-size:20px">📞 কল বাজার - অনলাইন!</b><br><br><button onclick="callNow()" style="width:140px;height:140px;border-radius:50%;border:5px solid #fff;background:#25D366;color:#fff;font-size:60px;box-shadow:0 10px 25px rgba(0,0,0,.3)">📞</button><br><br><b style="color:#0a7a42">২৪/৭ গ্রাহক সহায়তা - এখনই কল করে অর্ডার করুন</b><br><small>কল করলেই বাজার ঘরে আসবে - নির্ভেজাল!</small><br><br><div style="font-size:70px">🛍️</div><b>বাজার ব্যাগ</b><br><small>ভিতরে প্যাকেট আছে - দেখা যায় - কিন্তু বোঝা যায় না - নির্ভেজাল প্যাকেট!</small></div>
 
-<div class="callbox"><b>📱 কথা বলো - ১ কোটি মানুষ - পার্সোনাল টু পার্সোনাল!</b><br><small>তুমি রফিকের লগে - আরেকজন করিমের লগে - একসাথে!</small><br><br>
-<div style="display:flex;gap:8px"><button onclick="alert('📞 অডিও কল চলতেছে!')" style="flex:1;background:#25D366;color:#fff;padding:12px;border-radius:14px;font-weight:800">📞<br>অডিও কল</button><button onclick="alert('📹 ভিডিও কল চলতেছে! 🔒 লক চালু')" style="flex:1;background:#2196F3;color:#fff;padding:12px;border-radius:14px;font-weight:800">📹<br>ভিডিও কল</button><button onclick="alert('👥 গ্রুপ কল চলতেছে!')" style="flex:1;background:#FF9800;color:#fff;padding:12px;border-radius:14px;font-weight:800">👥<br>গ্রুপ কল</button></div><br>
-<div style="display:flex;gap:8px"><button onclick="alert('📸 স্ক্রিনশট!')" style="flex:1;background:#fff;padding:12px;border-radius:14px">📸 স্ক্রিনশট</button><button onclick="alert('🎤 ভয়েস!')" style="flex:1;background:#fff;padding:12px;border-radius:14px">🎤 ভয়েস</button><button onclick="doBlock()" style="flex:1;background:#ff5252;color:#fff;padding:12px;border-radius:14px">🚫 ব্লক</button></div>
-<p id="bMsg" style="background:#222;padding:10px;border-radius:10px;margin-top:10px">🟢 এখন কথা বলতে রেডি!</p><button id="unBtn" onclick="doUnblock()" style="display:none;width:100%;padding:11px;background:#0a7a42;color:#fff;border:0;border-radius:20px">✅ আনব্লক করো</button></div>
+<!-- ৭. দোকান / বাজার - ভিতরে -->
+<div id="shopView" style="display:none"><div class="box"><b style="font-size:20px">🛍️ দোকান - আমার দোকান!</b><br><br><div style="font-size:70px">🛍️</div><button class="btn" style="background:#FF9800;color:#fff" onclick="alert('🛍️ দোকান খুলছে!')">🛍️ দোকানে ঢুকো</button></div><button class="btn" style="background:#fff;border:2px solid #0a7a42;margin:12px;width:calc(100% - 24px)" onclick="backHome()">⬅️ পিছে যাও</button></div>
 
-<div class="chatbox"><b>💬 চ্যাট - যার লগে খুশি!</b>
-<div class="person"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><b>রফিক - User_1234</b><br><small>🟢 অনলাইন</small></div><button onclick="alert('রফিকের লগে চ্যাট ✅')" style="padding:8px 14px;background:#25D366;color:#fff;border:0;border-radius:20px">চ্যাট</button><button onclick="alert('রফিকেরে কল 📞')" style="padding:8px 10px;background:#2196F3;color:#fff;border:0;border-radius:20px">📞</button></div>
-<div class="person"><img src="https://i.pravatar.cc/100?img=32"><div style="flex:1"><b>করিম - User_5678</b><br><small>⚫ শেষ দেখা ৯:৪৫ PM</small></div><button onclick="alert('করিমের লগে চ্যাট ✅')" style="padding:8px 14px;background:#25D366;color:#fff;border:0;border-radius:20px">চ্যাট</button><button onclick="alert('করিমেরে কল 📞')" style="padding:8px 10px;background:#2196F3;color:#fff;border:0;border-radius:20px">📞</button></div>
-<br><input id="msgInput" placeholder="মেসেজ লেখো..." style="width:100%;padding:12px;border-radius:20px;border:0"><br><br><button onclick="sendMsg()" style="width:100%;padding:12px;background:#25D366;color:#fff;border:0;border-radius:20px;font-weight:900">➤ পাঠাই দাও</button><div id="msgList"></div></div>
+<!-- ৮. কথা বলো / লগইন - ভিতরে - OTP -->
+<div id="talkView" style="display:none"><div class="box"><b style="font-size:20px">📞 কথা বলো - লগইন</b><br><br><button onclick="callNow()" style="width:120px;height:120px;border-radius:50%;border:5px solid #fff;background:#25D366;color:#fff;font-size:55px">📞</button><br><br><div style="display:flex;gap:6px"><select class="field" style="width:110px;margin:0"><option>🇧🇩 +880</option><option>🇶🇦 +974</option><option>🇸🇦 +966</option><option>🇦🇪 +971</option></select><input id="ph" class="field" placeholder="মোবাইল" style="margin:0"></div><button class="btn" style="background:#0a7a42;color:#fff" onclick="sendOTP()">📩 OTP পাঠাও</button><input id="otp" class="field" placeholder="OTP - 123456"><button class="btn" style="background:#ff9800;color:#fff" onclick="verifyOTP()">✅ লগইন করো - কথা বলা শুরু করো</button><p id="loginMsg"></p></div><button class="btn" style="background:#fff;border:2px solid #0a7a42;margin:12px;width:calc(100% - 24px)" onclick="backHome()">⬅️ পিছে যাও</button></div>
 
-<div class="chatbox"><b>👥 গ্রুপ - সবাই একসাথে!</b><p>গ্রামের বাজার গ্রুপ - ১,২০০ জন</p><button onclick="alert('👥 গ্রুপ কল চলতেছে!')" style="width:100%;padding:11px;background:#FF9800;color:#fff;border:0;border-radius:10px">👥 গ্রুপ কল</button><button onclick="alert('🚫 গ্রুপ ব্লক করছো')" style="width:100%;padding:11px;background:#ff5252;color:#fff;border:0;border-radius:10px;margin-top:6px">🚫 গ্রুপ ব্লক</button></div>
-
-<div style="background:#fff;margin:12px;padding:14px;border-radius:15px;text-align:center"><b>👤 প্রোফাইল + 🔑 লগইন + 📧 রিকভারি</b><p>📱 01330545363 | 📧 arif33428595@gmail.com | User_4829</p><input class="field" placeholder="তোমার নাম"><input class="field" placeholder="মোবাইল নাম্বার" style="margin-top:6px"><button onclick="alert('OTP গেছে - ডেমো: 123456')" style="width:100%;padding:11px;background:#126b46;color:#fff;border:0;border-radius:10px;margin-top:6px">📩 OTP পাঠাও</button><button onclick="alert('📧 রিকভারি কোড গেছে!')" style="width:100%;padding:11px;background:#f5a623;border:0;border-radius:10px;margin-top:6px">📧 রিকভারি কোড পাঠাও</button></div>
-
-<div class="admin"><b>🔐 এডমিন - শুধু তুমি - অ্যাপসের ভিতরে ছবি দাও</b><br><small>২০-২৫-৩০টা ছবি - একসাথে - অটো চেঞ্জ হইবো!</small><br><br>
-<input id="pName" placeholder="মালের নাম - যেমন: মধু" class="field"><br><br><input id="pPrice" placeholder="রেট - যেমন: ৫৫০" class="field"><br><br>
-<b>📸 ছবি বাছাই করো - ৩০টা পর্যন্ত:</b><br><input type="file" id="pPhoto" accept="image/*" multiple style="width:100%;padding:8px;background:#fff;border-radius:8px"><br><br>
-<button onclick="addBanner()" style="width:100%;padding:12px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-weight:900">➕ ব্যানারে এড করো - ১/৩০, ২/৩০...</button><div id="myPosts"></div>
-<hr><b>📣 ছোট অ্যাড - ২-৩ সেকেন্ডের</b><br><br><input id="adInput" placeholder="ছোট অ্যাড লেখো" class="field"><button onclick="addAd()" style="width:100%;padding:11px;background:#ff9800;color:#fff;border:0;border-radius:8px;margin-top:6px;font-weight:900">➕ ছোট অ্যাড এড করো</button>
-<hr><b>➕ নতুন পণ্য + 🍯 লোগো ছবি</b><br><br><input id="newPN" placeholder="পণ্যের নাম" class="field"><input id="newPP" placeholder="দাম" class="field" style="margin-top:6px"><button onclick="addProduct()" style="width:100%;padding:11px;background:#126b46;color:#fff;border:0;border-radius:10px;margin-top:6px">✅ পণ্য যোগ করো</button>
-<br><br><label style="display:block;background:#126b46;color:#fff;padding:11px;border-radius:10px;text-align:center">🍯 লোগোর ছবি বদলাও<input type="file" accept="image/*" hidden onchange="changeLogo(event)"></label>
-</div>
-
-<div class="bottom"><div>🏪<br>দোকান</div><div>👥<br>বন্ধু</div><div>💬<br>চ্যাট</div><div>👥<br>গ্রুপ</div><div>👤<br>আমি</div></div>
+<!-- ৯. নিচে অনেকগুলা অ্যাড - ১০০০-২০০০টা বসাইতে পারবা -->
+<div id="allAds" style="display:flex;gap:8px;overflow-x:auto;padding:8px 14px"><img src="ad2.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(2)"><img src="ad3.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(3)"><img src="ad4.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(4)"><img src="ad5.jpg" style="width:140px;height:100px;border-radius:12px" onclick="openAd(5)"></div>
 
 <script>
-let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert('Chrome এ উপরে ৩ ডট -> Add to Home screen / Install app ✅');}}
-function shareApp(){alert('✅ লিংক কপি হইছে! বন্ধুরে পাঠাও - মার্কেটিং চলবো!');}
-function closeSplashAd(){document.getElementById('splashAd').style.display='none';}
-let sLeft=5;let sInt=setInterval(()=>{sLeft--;let el=document.getElementById('splashTimer');if(el)el.innerText=sLeft;if(sLeft<=0){clearInterval(sInt);closeSplashAd();}},1000);
-function doBlock(){document.getElementById('bMsg').innerText='🚫 ব্লক করছো!';document.getElementById('unBtn').style.display='block';}
-function doUnblock(){document.getElementById('bMsg').innerText='✅ আনব্লক করছো!';document.getElementById('unBtn').style.display='none';}
-function sendMsg(){let v=document.getElementById('msgInput').value;if(!v) return;let d=document.createElement('div');d.style.cssText='background:#fff;padding:10px;margin-top:6px;border-radius:10px';d.innerText='তুমি: '+v+' ✓✓';document.getElementById('msgList').appendChild(d);document.getElementById('msgInput').value='';}
-function changeLogo(e){let f=e.target.files[0];if(!f) return;let url=URL.createObjectURL(f);document.querySelectorAll('.logoIcon').forEach(el=>{el.innerHTML='<img src="'+url+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'});document.querySelector('.heroLogo').innerHTML='<img src="'+url+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';alert('✅ লোগো বদলাই গেছে! 🍯');}
-let products=[{name:'খাঁটি সরিষার মধু',price:550,old:700,icon:'🍯',desc:'⭐⭐⭐⭐⭐ 5.0 (২,৩০০ রিভিউ)'},{name:'দেশি ঘি',price:1700,old:1900,icon:'🧈',desc:'⭐⭐⭐⭐⭐ 5.0 (১,৮০০ রিভিউ)'},{name:'সরিষার তেল',price:350,old:400,icon:'🫙',desc:'⭐⭐⭐⭐⭐ 5.0 (১,২০০ রিভিউ)'},{name:'মাটির বাসন',price:1700,old:1900,icon:'🍲',desc:'⭐⭐⭐⭐⭐ 5.0 (৯০০ রিভিউ)'},{name:'নকশিকাঁথা',price:1200,old:1400,icon:'🧵',desc:'⭐⭐⭐⭐⭐ 5.0 (৭০০ রিভিউ)'},{name:'দেশি মসলা',price:180,old:220,icon:'🌶️',desc:'⭐⭐⭐⭐⭐ 5.0 (৬০০ রিভিউ)'}];
-function renderProducts(){document.getElementById('products').innerHTML=products.map(p=>'<div class="card"><div style="font-size:50px;text-align:center;background:#e8f5ee;padding:10px">'+p.icon+'</div><div><b>'+p.name+'</b><br>'+p.desc+'<div class="price">৳'+p.price+' <s style="color:#999;font-size:12px">৳'+p.old+'</s></div><button class="primary full" onclick="alert(\'✅ অর্ডার হইছে! '+p.name+'\')">🛒 এখনই কিনো - ৳'+p.price+'</button></div></div>').join('');}
-renderProducts();
-function addProduct(){let n=document.getElementById('newPN').value;let pr=document.getElementById('newPP').value;if(!n||!pr) return alert('নাম + দাম লেখো');products.push({name:n,price:pr,old:pr,icon:'🛍️',desc:'⭐⭐⭐⭐⭐ 5.0 (নতুন)'});renderProducts();alert('✅ পণ্য যোগ হইছে: '+n);}
-let smallAds=['✨ মধু ৳৫৫০ - অফার চলতেছে!','✨ ঘি ৳১৭০০ - অফার!','✨ তেল ৳৩৫০ - অফার!'];let sI=0;
-function showSmallAd(){let el=document.getElementById('smallAd');el.innerText=smallAds[sI%smallAds.length];el.style.display='block';sI++;setTimeout(()=>{el.style.display='none'},2500);}
-setInterval(showSmallAd,30000);setTimeout(showSmallAd,5000);
-function addAd(){let v=document.getElementById('adInput').value;if(!v) return alert('আগে অ্যাড লেখো');smallAds.push('✨ '+v);alert('✅ ছোট অ্যাড এড হইছে!');document.getElementById('adInput').value='';}
-let banners=[{img:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800',text:'🍯 খাঁটি মধু আসছে - রেট ৳৫৫০'},{img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800',text:'🧈 দেশি ঘি আসছে - রেট ৳১৭০০'},{img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800',text:'🫙 সরিষার তেল আসছে - রেট ৳৩৫০'}];let bI=0;
-function showBan(){document.getElementById('banImg').src=banners[bI].img;document.getElementById('bannerText').innerText=banners[bI].text+' | '+(bI+1)+' / '+banners.length;}
-function nextBan(){bI=(bI+1)%banners.length;showBan();}
-function prevBan(){bI=(bI-1+banners.length)%banners.length;showBan();}
-setInterval(nextBan,4000);
-function addBanner(){let n=document.getElementById('pName').value;let p=document.getElementById('pPrice').value;let files=document.getElementById('pPhoto').files;if(!n||!p) return alert('আগে নাম + রেট লেখো');if(files.length==0) return alert('আগে ছবি বাছাই করো');for(let f of files){if(banners.length>=30) break;banners.push({img:URL.createObjectURL(f),text:'✅ '+n+' আসছে - রেট ৳'+p});}let d=document.createElement('div');d.style.cssText='background:#e8f5e9;padding:10px;margin-top:6px;border-radius:8px';d.innerText='✅ '+files.length+' টা ছবি এড হইছে! মোট: '+banners.length+'/30';document.getElementById('myPosts').appendChild(d);document.getElementById('pName').value='';document.getElementById('pPrice').value='';showBan();}
+function openShop(){document.getElementById('shopView').style.display='block';document.getElementById('talkView').style.display='none';}
+function openTalk(){document.getElementById('talkView').style.display='block';document.getElementById('shopView').style.display='none';}
+function backHome(){document.getElementById('shopView').style.display='none';document.getElementById('talkView').style.display='none';}
+function callNow(){alert('📞 কল যাইতেছে... হ্যালো!');}
+function sendOTP(){alert('✅ OTP গেছে - 123456');document.getElementById('loginMsg').innerText='✅ OTP গেছে - 123456';}
+function verifyOTP(){let o=document.getElementById('otp').value;if(o=='123456'){alert('✅ লগইন হইছে!');}else{alert('❌ ভুল OTP');}}
+function openAd(n){alert('🔥 অ্যাড '+n+' - কল যাইতেছে!');}
+let t=3;setInterval(()=>{if(t>0){t--;document.getElementById('adTimer').innerText=t;}},1000);
+function addNewAd(img,link){let d=document.createElement('img');d.src=img;d.style.cssText='width:140px;height:100px;border-radius:12px';d.onclick=()=>window.open(link);document.getElementById('allAds').appendChild(d);}
 </script></body></html>
