@@ -1,329 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ঘরে বসে গ্রামের বাজার</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ঘরে বসে গ্রামের বাজার - খাঁটি পণ্য, সঠিক দাম, দ্রুত ডেলিভারি">
+<meta name="theme-color" content="#087b48">
+<title>ঘরে বসে গ্রামের বাজার - 【entity-AliExpress¦canonical_name=AliExpress】 Style</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#eef4ef;color:#193c2b;font-family:Arial,sans-serif;padding-bottom:75px}
-header{background:#176b42;color:white;padding:17px;text-align:center}
-header h2{margin:0}
-nav{display:flex;justify-content:space-around;background:white;padding:12px;position:sticky;top:0;z-index:5}
-nav a{color:#176b42;text-decoration:none;font-weight:bold;font-size:13px}
-.container{max-width:750px;margin:auto;padding:14px}
-.card{background:white;padding:15px;border-radius:13px;margin:13px 0;box-shadow:0 3px 12px #0001}
-h3{margin-top:0;color:#176b42}
-button{background:#187548;color:white;border:0;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:bold}
-input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd8cf;border-radius:8px;font-size:15px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.product{background:white;border-radius:12px;padding:10px;box-shadow:0 2px 8px #0001}
-.product img{width:100%;height:125px;object-fit:cover;border-radius:9px}
-.price{color:#168047;font-weight:bold}
-footer{text-align:center;padding:20px;color:#607568}
-.hidden{display:none}
-.notice{background:#e5f5e9;padding:10px;border-radius:8px;margin-top:8px}
+body{margin:0;background:#f3f6f4;color:#222;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#087b48;color:white;padding:15px;position:sticky;top:0;z-index:20}
+.logo{font-size:23px;font-weight:bold}
+header p{margin:5px 0}
+nav{display:flex;gap:7px;overflow:auto;margin-top:12px}
+button{border:0;padding:11px;border-radius:7px;cursor:pointer;font-weight:bold}
+nav button{background:white;color:#087b48;white-space:nowrap}
+.container{max-width:1250px;margin:auto;padding:14px}
+section{margin-bottom:20px}
+.hidden{display:none!important}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;margin:6px 0;font-size:14px}
+textarea{min-height:80px}
+.search{display:flex;gap:8px}
+.search input{flex:1}
+.hero{background:linear-gradient(120deg,#075c36,#19a56a);color:white;padding:35px 20px;border-radius:12px}
+.hero h1{font-size:27px}
+h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.panel{background:white;padding:12px;border-radius:10px;box-shadow:0 2px 8px #0001;margin-bottom:12px}
+.card img{width:100%;height:145px;object-fit:cover;border-radius:8px}
+.price{font-size:19px;color:#087b48;font-weight:bold}
+.old{text-decoration:line-through;color:#999;font-size:13px}
+.action{background:#087b48;color:white;width:100%;margin-top:7px}
+.secondary{background:#e3f2e9;color:#087b48}
+.danger{background:#ffe6e6;color:#b22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#e4f4e9;padding:14px;border-radius:8px;margin:4px 0}
+.stat strong{font-size:20px;color:#087b48}
+.categories{display:flex;gap:8px;overflow:auto}
+.categories button{background:#e0f1e7;color:#087b48;white-space:nowrap}
+.badge{background:#fff0d3;padding:4px 7px;border-radius:5px;font-size:12px}
+.flash{background:#ff3b30;color:#fff;padding:8px 12px;border-radius:8px;font-weight:bold;text-align:center}
+.stars{color:#ffa900;font-size:18px}
+footer{text-align:center;background:#123e2c;color:white;padding:25px}
+.bottom{display:flex;justify-content:space-around;background:white;padding:10px;position:sticky;bottom:0;box-shadow:0 -2px 8px #0001}
+.bottom button{background:white;color:#087b48}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:99}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}.card,.panel{background:#1e1e1e}}
 </style>
 </head>
 <body>
-
 <header>
-<h2>ঘরে বসে গ্রামের বাজার</h2>
-<p>গ্রামের পণ্য, সবার ঘরে</p>
-</header>
-
+<div class="logo" id="siteLogo">🛍️ ঘরে বসে গ্রামের বাজার</div>
+<p>বিশ্বস্ত পণ্য • সঠিক দাম • সহজ কেনাকাটা • ৳ + $</p>
 <nav>
-<a href="#home">হোম</a>
-<a href="#products">বাজার</a>
-<a href="#cart">কার্ট</a>
-<a href="#profile">প্রোফাইল</a>
+<button onclick="show('home')">হোম</button>
+<button onclick="show('products')">পণ্য</button>
+<button onclick="show('cart')">কার্ট (<span id="cartCount">0</span>)</button>
+<button onclick="show('orders')">অর্ডার</button>
+<button onclick="show('account')">অ্যাকাউন্ট</button>
+<button onclick="show('seller')">সেলার</button>
+<button onclick="show('admin')">অ্যাডমিন</button>
 </nav>
-
-<div class="container">
-
-<section id="home" class="card">
-<h3>🌿 গ্রামের বাজারে স্বাগতম</h3>
-<p>বিশ্বস্ত বিক্রেতার কাছ থেকে গ্রামের পণ্য কিনুন।</p>
-<input id="search" placeholder="পণ্য খুঁজুন..." oninput="showProducts()">
+</header>
+<main class="container">
+<section id="home">
+<div class="search"><input id="homeSearch" placeholder="পণ্য খুঁজুন... মধু, ঘি, মসলা" oninput="renderProducts()"><button class="action" onclick="show('products')">সার্চ</button></div>
+<div class="flash">🔥 ফ্ল্যাশ সেল শেষ হতে বাকি: <span id="flashTimer">02:00:00</span> | কোড: <b>GRAM100</b> = ১০০৳ ছাড়</div><br>
+<div class="hero"><h1 id="bannerTitle">গ্রামের খাঁটি পণ্য এখন আপনার ঘরে</h1><p>বাংলাদেশের বিশ্বস্ত বিক্রেতাদের পণ্য কিনুন।</p><button onclick="show('products')" style="background:white;color:#087b48">কেনাকাটা শুরু করুন</button></div>
+<h2>ক্যাটাগরি</h2><div class="categories">
+<button onclick="filterCategory('সব')">সব</button><button onclick="filterCategory('খাদ্য')">খাদ্য</button><button onclick="filterCategory('মসলা')">মসলা</button><button onclick="filterCategory('ইলেকট্রনিক্স')">ইলেকট্রনিক্স</button><button onclick="filterCategory('ফ্যাশন')">ফ্যাশন</button><button onclick="filterCategory('ঘর')">ঘর</button><button onclick="filterCategory('কৃষি')">কৃষি</button><button onclick="filterCategory('বিউটি')">বিউটি</button><button onclick="filterCategory('খেলনা')">খেলনা</button></div>
+<h2>আজকের অফার - বেস্ট সেলার</h2><div id="offerArea" class="grid"></div>
+<h2>জনপ্রিয় পণ্য</h2><div id="homeProducts" class="grid"></div>
+<div class="panel"><h3>🎁 রেফারেল</h3><p>বন্ধুকে ইনভাইট করো, ৫০ পয়েন্ট পাও। তোমার কোড: <b id="refCode">GRAM-ARIF</b> <button class="secondary" onclick="copyRef()">কপি</button></p><p>তোমার পয়েন্ট: <b id="myPoints">0</b> | ওয়ালেট: ৳<span id="myWallet">0</span></p></div>
 </section>
 
-<section id="products">
-<h3>🛍️ আমাদের পণ্য</h3>
-<div class="products" id="productList"></div>
-</section>
+<section id="products" class="hidden">
+<h2>সব পণ্য</h2>
+<div class="search"><input id="productSearch" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()"><select id="sort" onchange="renderProducts()"><option value="default">সাজান</option><option value="low">কম দাম</option><option value="high">বেশি দাম</option><option value="rating">বেশি রেটিং</option><option value="new">নতুন</option></select></div>
+<div style="display:flex;gap:8px"><select id="filterPrice" onchange="renderProducts()"><option value="">সব দাম</option><option value="0-300">০-৩০০৳</option><option value="301-700">৩০১-৭০০৳</option><option value="701-99999">৭০০৳+</option></select><select id="filterRating" onchange="renderProducts()"><option value="0">সব রেটিং</option><option value="4">৪+ স্টার</option><option value="5">৫ স্টার</option></select></div><br>
+<div id="productGrid" class="grid"></div></section>
 
-<section id="cart" class="card">
-<h3>🛒 আপনার কার্ট</h3>
-<div id="cartList">কার্ট খালি আছে।</div>
-<h3 id="total">মোট: ০ টাকা</h3>
-<button onclick="checkout()">অর্ডার নিশ্চিত করুন</button>
-</section>
-
-<section id="checkout" class="card hidden">
-<h3>📦 অর্ডারের তথ্য</h3>
-<input id="buyerName" placeholder="আপনার নাম">
-<input id="buyerPhone" placeholder="মোবাইল নম্বর">
-<textarea id="buyerAddress" placeholder="সম্পূর্ণ ঠিকানা"></textarea>
-<select id="payment">
-<option value="">পেমেন্ট পদ্ধতি নির্বাচন করুন</option>
-<option>বিকাশ</option>
-<option>নগদ</option>
-<option>ব্যাংক পেমেন্ট</option>
-<option>ক্যাশ অন ডেলিভারি</option>
-</select>
-<button onclick="placeOrder()">অর্ডার জমা দিন</button>
-<div id="orderMessage"></div>
-</section>
-
-<section class="card">
-<h3>💬 পণ্য সম্পর্কে প্রশ্ন করুন</h3>
-<input id="customerQuestion" placeholder="আপনার প্রশ্ন লিখুন">
-<button onclick="askQuestion()">প্রশ্ন পাঠান</button>
-<div id="answer"></div>
-</section>
-
-<section id="profile" class="card">
-<h3>👤 আমার প্রোফাইল</h3>
-<input id="profileName" placeholder="আপনার নাম">
-<input id="profilePhone" placeholder="মোবাইল নম্বর">
-<button onclick="saveProfile()">প্রোফাইল সংরক্ষণ</button>
-<div id="profileMessage"></div>
-</section>
-
-<section class="card">
-<h3>⚙️ অ্যাডমিন প্যানেল (ডেমো)</h3>
-<h4>নতুন পণ্য যোগ করুন</h4>
-<input id="newName" placeholder="পণ্যের নাম">
-<input id="newPrice" type="number" placeholder="দাম">
-<input id="newImage" placeholder="ছবির URL">
-<button onclick="addProduct()">পণ্য যোগ করুন</button>
-
-<hr>
-<h4>স্বয়ংক্রিয় প্রশ্ন-উত্তর তৈরি</h4>
-<input id="savedQuestion" placeholder="কাস্টমারের প্রশ্ন">
-<textarea id="savedAnswer" placeholder="তোমার উত্তর"></textarea>
-<button onclick="addReply()">উত্তর সংরক্ষণ</button>
-<div id="replyList"></div>
-</section>
-
-<section class="card">
-<h3>📱 WhatsApp যোগাযোগ</h3>
-<p>WhatsApp নম্বর বসিয়ে যোগাযোগের লিংক তৈরি করা যাবে।</p>
-<input id="whatsappNumber" placeholder="দেশের কোডসহ নম্বর">
-<button onclick="openWhatsApp()">WhatsApp খুলুন</button>
-</section>
-
-</div>
-
-<footer>
-ঘরে বসে গ্রামের বাজার © ২০২৬
-</footer>
-
-<script>
-let products=JSON.parse(localStorage.getItem("marketProducts")||"null")||[
-{name:"খাঁটি মধু",price:450,image:"https://placehold.co/300x200?text=Honey"},
-{name:"ঘি",price:850,image:"https://placehold.co/300x200?text=Ghee"},
-{name:"সরিষার তেল",price:280,image:"https://placehold.co/300x200?text=Oil"},
-{name:"দেশি চাল",price:75,image:"https://placehold.co/300x200?text=Rice"}
-];
-
-let cart=[];
-let replies=JSON.parse(localStorage.getItem("marketReplies")||"[]");
-
-function saveProducts(){
-localStorage.setItem("marketProducts",JSON.stringify(products));
-}
-
-function showProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let box=document.getElementById("productList");
-box.replaceChildren();
-
-products.forEach((p,i)=>{
-if(!p.name.toLowerCase().includes(q))return;
-
-let div=document.createElement("div");
-div.className="product";
-
-let img=document.createElement("img");
-img.src=p.image;
-img.alt=p.name;
-
-let name=document.createElement("h4");
-name.textContent=p.name;
-
-let price=document.createElement("p");
-price.className="price";
-price.textContent=p.price+" টাকা";
-
-let btn=document.createElement("button");
-btn.textContent="কার্টে যোগ করুন";
-btn.onclick=()=>addCart(i);
-
-div.append(img,name,price,btn);
-box.append(div);
-});
-}
-
-function addCart(i){
-cart.push(products[i]);
-showCart();
-if(navigator.vibrate)navigator.vibrate(40);
-}
-
-function showCart(){
-let box=document.getElementById("cartList");
-box.replaceChildren();
-let total=0;
-
-if(cart.length===0){
-box.textContent="কার্ট খালি আছে।";
-}else{
-cart.forEach((p,i)=>{
-total+=Number(p.price);
-let row=document.createElement("p");
-row.textContent=p.name+" - "+p.price+" টাকা ";
-
-let btn=document.createElement("button");
-btn.textContent="বাদ দিন";
-btn.onclick=()=>{
-cart.splice(i,1);
-showCart();
-};
-
-row.append(btn);
-box.append(row);
-});
-}
-
-document.getElementById("total").textContent="মোট: "+total+" টাকা";
-}
-
-function checkout(){
-if(cart.length===0){
-alert("আগে পণ্য কার্টে যোগ করুন");
-return;
-}
-document.getElementById("checkout").classList.remove("hidden");
-}
-
-function placeOrder(){
-let name=document.getElementById("buyerName").value.trim();
-let phone=document.getElementById("buyerPhone").value.trim();
-let address=document.getElementById("buyerAddress").value.trim();
-let payment=document.getElementById("payment").value;
-
-if(!name||!phone||!address||!payment){
-alert("সব তথ্য পূরণ করুন");
-return;
-}
-
-document.getElementById("orderMessage").textContent=
-"আপনার অর্ডারের তথ্য এই ডেমোতে গ্রহণ করা হয়েছে। বাস্তবে বিক্রেতার কাছে পাঠাতে সার্ভার সংযোগ প্রয়োজন।";
-
-cart=[];
-showCart();
-}
-
-function saveProfile(){
-let name=document.getElementById("profileName").value;
-let phone=document.getElementById("profilePhone").value;
-
-localStorage.setItem("marketProfile",JSON.stringify({name,phone}));
-document.getElementById("profileMessage").textContent="প্রোফাইল এই ব্রাউজারে সংরক্ষিত হয়েছে।";
-}
-
-function addProduct(){
-let name=document.getElementById("newName").value.trim();
-let price=Number(document.getElementById("newPrice").value);
-let image=document.getElementById("newImage").value.trim();
-
-if(!name||!price||!image){
-alert("সব তথ্য পূরণ করুন");
-return;
-}
-
-products.push({name,price,image});
-saveProducts();
-showProducts();
-alert("পণ্য যোগ হয়েছে");
-}
-
-function addReply(){
-let question=document.getElementById("savedQuestion").value.trim();
-let answer=document.getElementById("savedAnswer").value.trim();
-
-if(!question||!answer){
-alert("প্রশ্ন ও উত্তর লিখুন");
-return;
-}
-
-replies.push({question,answer});
-localStorage.setItem("marketReplies",JSON.stringify(replies));
-
-document.getElementById("savedQuestion").value="";
-document.getElementById("savedAnswer").value="";
-showReplies();
-}
-
-function askQuestion(){
-let q=document.getElementById("customerQuestion").value.trim().toLowerCase();
-let box=document.getElementById("answer");
-
-if(!q){
-alert("প্রশ্ন লিখুন");
-return;
-}
-
-let found=replies.find(r=>
-q.includes(r.question.toLowerCase())||
-r.question.toLowerCase().includes(q)
-);
-
-box.textContent=found?
-"স্বয়ংক্রিয় উত্তর: "+found.answer:
-"আপনার প্রশ্নটি পেয়েছি। বিস্তারিত জানতে বিক্রেতার সঙ্গে যোগাযোগ করুন।";
-box.className="notice";
-}
-
-function showReplies(){
-let box=document.getElementById("replyList");
-box.replaceChildren();
-
-replies.forEach((r,i)=>{
-let div=document.createElement("div");
-div.className="notice";
-
-let p=document.createElement("p");
-p.textContent="প্রশ্ন: "+r.question+" | উত্তর: "+r.answer;
-
-let btn=document.createElement("button");
-btn.textContent="মুছুন";
-btn.onclick=()=>{
-replies.splice(i,1);
-localStorage.setItem("marketReplies",JSON.stringify(replies));
-showReplies();
-};
-
-div.append(p,btn);
-box.append(div);
-});
-}
-
-function openWhatsApp(){
-let number=document.getElementById("whatsappNumber").value.replace(/\D/g,"");
-if(!number){
-alert("WhatsApp নম্বর লিখুন");
-return;
-}
-window.open("https://wa.me/"+number,"_blank");
-}
-
-showProducts();
-showCart();
-showReplies();
-</script>
-
-</body>
-</html>
+<section id="details" class="hidden"><div id="detailArea" class="panel"></div><div class="panel"><h3>⭐ রিভিউ দাও</h3><select id="reviewStar"><option value="5">⭐⭐⭐⭐⭐ ৫</option><option value="4">⭐⭐⭐⭐ ৪</option><option value="3">⭐⭐⭐ ৩</option><option value="2">⭐⭐ ২</option><option value="1">⭐ ১</option></select><textarea id="reviewText" placeholder="প
