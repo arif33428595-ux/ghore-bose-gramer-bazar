@@ -1,24 +1,68 @@
-<div id="loginBox" style="background:#fff;margin:10px;padding:16px;border-radius:16px;text-align:left">
-<b>মোবাইল নাম্বার দাও</b>
-<input id="ph" placeholder="মোবাইল নাম্বার" style="width:100%;padding:13px;border:1px solid #C8E6C9;border-radius:12px;margin-top:8px">
-<button onclick="sendOTP()" style="width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;margin-top:8px;background:#2D6A4F;color:#fff">OTP SEND করো</button>
-<div id="sentMsg" style="color:#2D6A4F;font-weight:900;font-size:13px;margin-top:6px"></div>
-<div id="otpPart" style="display:none;margin-top:12px">
-<b>OTP মারো</b>
-<input id="otpBox" placeholder="OTP" style="width:100%;padding:13px;border:1px solid #C8E6C9;border-radius:12px;margin-top:6px">
-<button onclick="verifyOTP()" style="width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;margin-top:8px;background:#1B4332;color:#fff">লগইন করো</button>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>গ্রামের বাজার - App</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#075E54"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><style>*{box-sizing:border-box}body{margin:0;background:#ECE5DD;font-family:system-ui;text-align:center}input,select{font-size:16px}</style></head><body>
+
+<div id="app" style="max-width:420px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 20px rgba(0,0,0,.2)">
+
+<!-- অ্যাপস খুললেই - WhatsApp Welcome -->
+<div id="s0" style="padding:40px 20px">
+<img src="logo-call.png" style="width:110px;height:110px;border-radius:50%"><br><br>
+<b style="font-size:26px">স্বাগতম</b><br><small style="color:#666">ঘরে বসে গ্রামের বাজার - App</small><br><br>
+<img src="masala-main.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><br><br>
+<button onclick="go(1)" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;background:#25D366;color:#fff;font-size:16px">Agree and Continue →</button><br><br>
+<button onclick="installApp()" style="width:100%;padding:12px;border:1px solid #25D366;border-radius:12px;font-weight:900;background:#fff;color:#25D366">📱 অ্যাপস ইনস্টল করো</button>
 </div>
+
+<!-- নাম্বার -->
+<div id="s1" style="display:none;padding:30px 20px;text-align:left">
+<b style="font-size:22px">তোমার নাম্বার দাও</b><br><small style="color:#666">WhatsApp এর মতো - OTP যাইবো</small><br><br>
+<select id="cc" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px"><option>🇧🇩 Bangladesh +880</option><option selected>🇶🇦 Qatar +974</option><option>🇸🇦 Saudi +966</option></select><br><br>
+<input id="ph" placeholder="মোবাইল নাম্বার" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px"><br><br>
+<button onclick="waSend()" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;background:#25D366;color:#fff">Next →</button>
+</div>
+
+<!-- OTP -->
+<div id="s2" style="display:none;padding:30px 20px;text-align:left">
+<b style="font-size:22px">OTP মারো</b><br><small id="waMsg" style="color:#25D366;font-weight:900"></small><br><br>
+<input id="otpBox" placeholder="- - - - - -" maxlength="6" style="width:100%;padding:16px;border:1px solid #25D366;border-radius:10px;text-align:center;font-size:24px;letter-spacing:10px"><br><br>
+<button onclick="waVerify()" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;background:#25D366;color:#fff">VERIFY →</button>
+</div>
+
+<!-- নাম -->
+<div id="s3" style="display:none;padding:30px 20px">
+<b style="font-size:22px">তোমার নাম দাও</b><br><br>
+<div onclick="document.getElementById('pic').click()" style="width:90px;height:90px;background:#ECE5DD;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:35px">📷</div>
+<input type="file" id="pic" hidden><br>
+<input id="myName" placeholder="তোমার নাম" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px"><br><br>
+<button onclick="waDone()" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;background:#25D366;color:#fff">ঢুকো →</button>
+</div>
+
+<!-- ভিতরে - অ্যাপস হোম -->
+<div id="s4" style="display:none;text-align:left">
+<div style="background:#075E54;color:#fff;padding:14px;display:flex;gap:10px;align-items:center"><img src="logo-call.png" style="width:46px;height:46px;border-radius:50%"><div><b id="uName">বন্ধু</b><br><small>● অনলাইনে আছো</small></div><div style="margin-left:auto;font-size:22px">📞</div></div>
+<div style="padding:14px">
+<div style="background:#fff;border:1px solid #eee;padding:14px;border-radius:14px" onclick="alert('বাজার খুলতেছে...')"><b>🛒 ORGANIC বাজার</b><br><small>খাঁটি হলুদ - মরিচ - জিরা</small><br><img src="masala-main.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;margin-top:8px"></div><br>
+<div style="background:#DCF8C6;padding:14px;border-radius:14px" onclick="openCall()"><b>📞 FREE কল - HD</b><br><small>পরিবারের সাথে কথা বলো</small></div><br>
+<div style="background:#1B4332;color:#fff;padding:14px;border-radius:14px;text-align:center"><b>⭐ 5000+ কাস্টমার - 100/100 পারফেক্ট!</b></div>
+</div>
+</div>
+
+<div id="installPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center"><div style="background:#fff;padding:20px;border-radius:20px;width:85%"><img src="logo-call.png" style="width:70px;height:70px;border-radius:50%"><br><b>📱 অ্যাপস ইনস্টল করো!</b><br><small>অ্যাপসে আরো ফাস্ট চলবো!</small><br><button onclick="installApp()" style="background:#25D366;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;margin-top:12px;width:100%">এখনই ইনস্টল করো</button><br><button onclick="document.getElementById('installPopup').style.display='none'" style="background:#eee;border:0;padding:10px;border-radius:12px;margin-top:8px;width:100%">পরে করবো</button></div></div>
+
+<div id="callScreen" style="display:none;position:fixed;inset:0;background:#081C15;z-index:99;padding-top:60px;color:#fff"><img src="logo-call.png" style="width:110px;height:110px;border-radius:50%;border:3px solid #fff"><br><br><b style="font-size:24px">পরিবার</b><br><small>● কানেক্টেড - HD</small><br><br><button onclick="document.getElementById('callScreen').style.display='none'" style="width:68px;height:68px;border-radius:50%;border:0;background:#E63946;color:#fff;font-size:26px">📞</button></div>
+
 </div>
 <script>
-let myOTP="";
-function sendOTP(){
+let waOTP="",d=null,visits=0,shown=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();d=e;});
+function installApp(){if(d){d.prompt();}else{alert('📱 উপরে ⋮ → Add to Home screen → Install');}}
+function go(n){for(let i=0;i<=4;i++){let e=document.getElementById('s'+i);if(e)e.style.display='none';}document.getElementById('s'+n).style.display='block';}
+function waSend(){
   if(document.getElementById('ph').value.length<7){alert('পুরা নাম্বার দাও!');return;}
-  myOTP=Math.floor(100000+Math.random()*900000);
-  document.getElementById('sentMsg').innerText="OTP গেছে - OTP: "+myOTP;
-  document.getElementById('otpPart').style.display='block';
+  waOTP=Math.floor(100000+Math.random()*900000);go(2);
+  document.getElementById('waMsg').innerText="OTP গেছে - "+document.getElementById('cc').value+" "+document.getElementById('ph').value+" - OTP: "+waOTP;
 }
-function verifyOTP(){
-  if(document.getElementById('otpBox').value==myOTP){document.getElementById('loginBox').innerHTML="<b>✅ লগইন হইছে!</b>";}
-  else{alert('OTP ভুল!');}
-}
-</script>
+function waVerify(){if(document.getElementById('otpBox').value==waOTP){go(3);}else{alert('OTP ভুল!');}}
+function waDone(){document.getElementById('uName').innerText=document.getElementById('myName').value||"বন্ধু";go(4);setTimeout(()=>{if(!shown){shown=true;document.getElementById('installPopup').style.display='flex';}},3000);}
+function openCall(){document.getElementById('callScreen').style.display='block';}
+setTimeout(()=>{if(!shown){shown=true;document.getElementById('installPopup').style.display='flex';}},600000);
+</script></body></html>
