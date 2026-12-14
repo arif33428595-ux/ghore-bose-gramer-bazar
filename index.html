@@ -1,25 +1,19 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ঘরে বসে গ্রামের বাজার</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#075E54">
-<style>*{box-sizing:border-box}body{margin:0;background:#f5f5f5;font-family:sans-serif;text-align:center}.top2{display:flex;gap:12px;padding:12px}.top2 button{flex:1;height:90px;border:0;border-radius:18px;font-weight:900;font-size:24px;color:#fff}.cat{display:flex;gap:8px;padding:10px}.cat div{flex:1;background:#fff;padding:10px;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{background:#fff;border-radius:14px;padding:10px}.card img{width:100%;height:110px;object-fit:cover;border-radius:10px}.field{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;margin-top:8px}.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;margin-top:8px;color:#fff}</style></head><body>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ঘরে বসে গ্রামের বাজার</title><meta name="theme-color" content="#A5D6A7"><style>*{box-sizing:border-box}body{margin:0;background:#F1F8E9;font-family:sans-serif;text-align:center;color:#2E4A2E}</style></head><body>
 
-<!-- ১. উপরে লাল জায়গা - মোবাইল + বাজার - ইনস্টল - কোনাতে ছোট মোবাইল -->
-<div style="background:#E62E1B;color:#fff;padding:12px;border-radius:0 0 18px 18px;position:relative">
-<div style="position:absolute;top:8px;right:10px;font-size:22px">📱</div>
-<b style="font-size:26px;display:block;text-align:left">Welcome to<br>ঘরে বসে গ্রামের বাজার</b>
-<small style="display:block;text-align:left;margin-top:4px">তোমার প্রথম অর্ডার মাত্র ৯৯ টাকা থেকে শুরু,<br>ফ্রি ডেলিভারি সহ!</small>
-<div style="background:#FFD6D0;color:#E62E1B;padding:6px 10px;border-radius:8px;display:inline-block;transform:rotate(8deg);position:absolute;right:12px;top:70px;font-weight:900;font-size:12px;text-align:center">Up to<br>70% off<br><small>Welcome deal</small></div>
-<button onclick="document.getElementById('loginBox').scrollIntoView()" style="background:#000;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:900;display:block;margin-top:12px">Sign in / Register</button>
-<div style="background:#fff;color:#000;margin-top:14px;padding:10px;border-radius:10px;display:flex;gap:8px">
-<button onclick="showCall()" style="flex:1;background:#075E54;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;font-size:16px">📱 মোবাইল</button>
-<button onclick="document.getElementById('bazarAll').scrollIntoView()" style="flex:1;background:#FF9800;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:900;font-size:16px">🛍️ বাজার</button>
+<div style="background:#E8F5E9;padding:14px"><img src="logo-call.png" style="width:52px;height:52px;border-radius:50%"><br><b style="font-size:23px;color:#2E7D32">🌿 ঘরে বসে গ্রামের বাজার</b><br><small>🟢 অনলাইন - FREE</small></div>
+
+<!-- কল + বাজার - একসাথে - একই বক্সে -->
+<div style="background:#fff;margin:12px;padding:14px;border-radius:18px">
+<b style="color:#2E7D32">📞 কল + 🛍️ বাজার - একসাথে</b><br><br>
+<div style="display:flex;gap:10px">
+<div onclick="openCall('পরিবার')" style="flex:1;background:#E8F5E9;padding:16px;border-radius:14px"><div style="font-size:45px">📞</div><b>কল</b><br><small>FREE - কানেক্টিং...</small><br><span style="color:#2E7D32;font-size:12px">🟢 অনলাইন</span></div>
+<div onclick="document.getElementById('bazarAll').scrollIntoView()" style="flex:1;background:#FFF8E1;padding:16px;border-radius:14px"><div style="font-size:45px">🛍️</div><b>সোনার বাজার</b><br><small>FREE ডেলিভারি</small><br><span style="color:#F9A825;font-size:12px">✨ খাঁটি সোনার মতো</span></div>
 </div>
-<button onclick="installApp()" style="background:#fff;color:#E62E1B;border:0;padding:7px;border-radius:20px;font-weight:900;font-size:11px;margin-top:10px;width:100%">📱 অ্যাপস ইনস্টল - লম্বা করে চাপ দাও</button>
+<button onclick="openCall('পরিবার')" style="width:100%;padding:14px;background:#A5D6A7;border:0;border-radius:14px;font-weight:900;font-size:18px;margin-top:12px">📞 কল করো + 🛍️ বাজার করো - একসাথে</button>
 </div>
 
-<!-- ২. মানুষের ছবি - ব্যানার -->
-<div style="margin:10px;border-radius:14px;overflow:hidden;position:relative"><img src="banner-people.jpg" style="width:100%;height:170px;object-fit:cover;display:block"><div style="position:absolute;left:12px;top:20px;text-align:left;color:#fff"><b style="font-size:20px">ঘরে বসে<br>গ্রামের বাজার</b><br><small>এখন ৪০% ছাড়!</small><br><button onclick="document.getElementById('bazarAll').scrollIntoView()" style="background:#fff;border:0;padding:7px 14px;border-radius:8px;font-weight:900;margin-top:8px">Shop Now</button></div></div>
+<div id="bazarAll" style="padding:10px"><img src="masala-main.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><br><br><b>🛍️ সোনার বাজার - খাঁটি জিনিস</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px"><div style="background:#fff;border-radius:14px;padding:10px"><img src="masala-main.jpg" style="width:100%;height:110px;object-fit:cover;border-radius:10px"><b>হলুদ</b><br><small>৮০ টাকা - FREE</small><br><button onclick="openCall('বাজার')" style="background:#A5D6A7;border:0;padding:8px 14px;border-radius:20px;font-weight:900;margin-top:6px">📞 অর্ডার</button></div><div style="background:#fff;border-radius:14px;padding:10px"><img src="masala-main.jpg" style="width:100%;height:110px;object-fit:cover;border-radius:10px"><b>মরিচ</b><br><small>১২০ টাকা - FREE</small><br><button onclick="openCall('বাজার')" style="background:#A5D6A7;border:0;padding:8px 14px;border-radius:20px;font-weight:900;margin-top:6px">📞 অর্ডার</button></div></div></div>
 
-<!-- ৩. উপরে ২ ইঞ্চি ২টা অপশন - কল আর বাজার -->
-<div class="top2"><button style="background:#25D366" onclick="showCall()">📞<br>কল</button><button style="background:#FF9800" onclick="document.getElementById('bazarAll').scrollIntoView()">🛍️<br>বাজার</button></div>
-
-<!-- ৪. নিচে মাঝখানে বড় কল -->
+<div id="callScreen" style="display:none;position:fixed;inset:0;background:#E8F5E9;z-index:99;padding-top:60px"><img src="logo-call.png" style="width:100px;height:100px;border-radius:50%"><br><br><b id="cn" style="font-size:22px">পরিবার</b><br><small id="cs">📞 কল কানেক্টিং হইতেছে...</small><br><br><button onclick="document.getElementById('callScreen').style.display='none';document.getElementById('bazarAll').scrollIntoView()" style="background:#A5D6A7;border:0;padding:12px 20px;border-radius:20px;font-weight:900">🛍️ বাজার দেখো - একসাথে</button><br><br><button onclick="document.getElementById('callScreen').style.display='none'" style="width:65px;height:65px;border-radius:50%;border:0;background:#EF9A9A;color:#fff;font-size:26px">📞</button></div>
+<script>function openCall(n){document.getElementById('cn').innerText=n;document.getElementById('cs').innerText='📞 কল কানেক্টিং হইতেছে...';document.getElementById('callScreen').style.display='block';setTimeout(()=>{document.getElementById('cs').innerText='🟢 কানেক্টেড - কথা বলো + বাজার করো';},2000);}</script></body></html>
